@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <script>if (location.protocol === 'file:') location.replace('https://chulkyu.github.io/kyu-archive/');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kyu's Archive</title>
@@ -101,6 +102,18 @@
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
         Personal knowledge base curated by AI
       </p>
+      <details class="mt-5" id="kyu-register">
+        <summary class="cursor-pointer inline-flex items-center rounded-xl bg-violet-600 hover:bg-violet-700 px-5 py-3 text-white font-semibold">＋ 영상 등록</summary>
+        <form class="mt-3 space-y-3" id="kyu-form">
+          <label class="text-sm font-semibold" for="kyu-links">YouTube 링크 · 한 줄에 하나씩</label>
+          <textarea id="kyu-links" rows="4" required placeholder="https://youtu.be/…" class="block w-full rounded-xl border border-slate-300 bg-white dark:bg-slate-900 p-3 text-sm"></textarea>
+          <p class="text-sm" id="kyu-message" role="status">본인 GitHub 계정으로 새 창에서 Create를 누르면 등록됩니다.</p>
+          <button class="rounded-lg bg-violet-600 text-white px-4 py-2">등록 확인 ↗</button>
+          <a class="text-sm ml-3 underline" target="_blank" rel="noopener noreferrer" href="https://github.com/Chulkyu/kyu-archive-inbox/issues?q=is%3Aissue">처리 내역 ↗</a>
+        </form>
+      </details>
+
+
     </div>
 
     <!-- Right: SVG illustration (card deck motif) -->
@@ -561,18 +574,75 @@
   });
 
   // ── Boot ─────────────────────────────────────────────────────────
-  document.addEventListener('DOMContentLoaded', () => {
-    fetch('index.json')
+  const inbox = 'https://github.com/Chulkyu/kyu-archive-inbox/issues/new';
+  function youtubeId(raw) {
+    const u = new URL(raw.includes('://') ? raw : 'https://' + raw);
+    if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.port) return null;
+    const path = u.pathname.replace(/\/$/, '');
+    let id;
+    if (['youtu.be','www.youtu.be'].includes(u.hostname)) id = path.slice(1);
+    if (['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(u.hostname)) {
+      if (path === '/watch' && u.searchParams.getAll('v').length === 1) id = u.searchParams.get('v');
+      else id = path.match(/^\/(?:live|embed|shorts)\/([^/]+)$/)?.[1];
+    }
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  }
+  document.getElementById('kyu-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const msg = document.getElementById('kyu-message');
+    const input = document.getElementById('kyu-links');
+    const ids = new Set(), known = new Set(state.reports.map(r => r.video_id));
+    const links = input.value.trim().split(/\s+/);
+    for (const [n,raw] of links.entries()) {
+      let id;
+      try { id = youtubeId(raw); } catch {}
+      if (!id) {
+        msg.textContent = (n+1)+'번째 링크를 확인해 주세요.';
+        return;
+      }
+      if (!known.has(id)) ids.add(id);
+    }
+    if (!ids.size) {
+      msg.textContent = '모두 이미 등록된 영상입니다.';
+      return;
+    }
+    const batch = [...ids].slice(0,40);
+    const body = batch.map(id=>'https://youtu.be/'+id).join('\n');
+    const query = new URLSearchParams({title:'[Kyu] 영상 등록 '+batch.length+'건',body});
+    msg.textContent = batch.length+'건 · 중복 '+(links.length-ids.size)+'건 제외. GitHub에서 Create를 눌러 주세요.';
+    const a = document.createElement('a');
+    a.href = inbox+'?'+query;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = ' 새 창 다시 열기 ↗';
+    a.className = 'underline';
+    msg.append(a);
+    if (ids.size>40) {
+      input.value = [...ids].slice(40).map(id=>'https://youtu.be/'+id).join('\n');
+      msg.append(' 남은 링크는 첫 등록 후 이어서 제출하세요.');
+    }
+    a.click();
+  });
+
+
+  let lastIndex, loading = false;
+  function refreshIndex() {
+    if (loading) return;
+    loading = true;
+    fetch('index.json?t='+Date.now(), {cache:'no-store'})
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
       .then(data => {
-        state.reports = data.reports ?? [];
+        if (!Array.isArray(data.reports)) throw new Error('Invalid index');
+        const next = JSON.stringify(data);
+        if (next === lastIndex) return;
+        state.reports = data.reports;
 
         // Hide skeletons
         const skeletonGrid = document.getElementById('skeleton-grid');
-        skeletonGrid.remove();
+        skeletonGrid?.remove();
         document.getElementById('card-grid').classList.remove('hidden');
 
         populateMeta(data);
@@ -585,12 +655,16 @@
         }
 
         applyFiltersAndRender();
+        lastIndex = next;
       })
       .catch(err => {
         console.error('index.json fetch failed:', err);
-        showFetchError();
-      });
-  });
+        if (!lastIndex) showFetchError();
+      }).finally(() => { loading = false; });
+  }
+  document.addEventListener('DOMContentLoaded', refreshIndex);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshIndex(); });
+  setInterval(() => { if (!document.hidden) refreshIndex(); }, 60000);
 </script>
 </body>
 </html>
