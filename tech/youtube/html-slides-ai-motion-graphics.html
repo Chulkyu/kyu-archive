@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>요즘 일잘러들은 PPT, HTML+모션그래픽으로 만듭니다 | 영상 요약 레포트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css');
+    body { font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #7c3aed 0%, #0891b2 50%, #059669 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .tool-card { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease; }
+    .tool-card:hover { transform: translateY(-6px); }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at top left, rgba(124,58,237,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(8,145,178,0.08) 0%, transparent 55%);
+    }
+    .dark .hero-bg {
+      background:
+        radial-gradient(ellipse at top left, rgba(124,58,237,0.20) 0%, transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(8,145,178,0.15) 0%, transparent 55%);
+    }
+    .section-line { background: linear-gradient(90deg, transparent, #7c3aed 30%, #0891b2 70%, transparent); height: 1px; }
+    .tip-stripes {
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(5,150,105,0.07) 8px, rgba(5,150,105,0.07) 16px);
+    }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .chevron { transition: transform 0.2s ease; }
+    html { scroll-behavior: smooth; }
+    .step-connector::after {
+      content: '';
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 2px;
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<script>
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    e.matches ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark');
+  });
+</script>
+
+<!-- META BAR -->
+<div class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-4 py-2">
+  <div class="max-w-5xl mx-auto flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-red-500 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      <span>YouTube 영상 자동 요약 레포트</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>⏱ 15분 12초</span>
+      <span>📅 2026-10-26 업로드</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero-bg px-4 py-16 md:py-24">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        AI 발표자료 제작 가이드
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">
+        <span class="gradient-text">HTML 슬라이드</span>로<br>발표가 달라진다
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-300 mb-2 leading-relaxed">
+        ChatGPT·Claude로 만드는 <strong>인터랙티브 슬라이드 + 모션 그래픽</strong>
+      </p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+        채널: 에이커 AI &nbsp;·&nbsp; 원본 제목: "요즘 일잘러들은 PPT, HTML+모션그래픽으로 만듭니다 (무료 프롬프트 제공) | 챗지피티 워크, 클로드"
+      </p>
+      <div class="bg-gradient-to-r from-violet-600 to-cyan-600 text-white rounded-2xl p-5 mb-6 shadow-lg">
+        <p class="text-xs font-semibold opacity-75 mb-1">⚡ 한 줄 요약</p>
+        <p class="text-lg font-bold leading-snug">ChatGPT·Claude로 인터랙티브 HTML 슬라이드와 모션 그래픽 만드는 방법 — 무료 마스터 프롬프트 제공</p>
+      </div>
+      <blockquote class="border-l-4 border-cyan-500 pl-4 italic text-slate-600 dark:text-slate-400 text-sm">
+        "이제 발표 자료는 HTML 슬라이드가 답입니다."
+        <span class="block text-xs not-italic mt-1 text-slate-400 dark:text-slate-500">(이제 발표 자료는 HTML 슬라이드가 정답입니다)</span>
+      </blockquote>
+    </div>
+    <div class="flex flex-col gap-3">
+      <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10 dark:ring-white/10" style="padding-top: 56.25%;">
+        <iframe
+          class="absolute inset-0 w-full h-full"
+          src="https://www.youtube.com/embed/byShnblO4Oc"
+          title="요즘 일잘러들은 PPT, HTML+모션그래픽으로 만듭니다"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <a
+        href="https://www.youtube.com/watch?v=byShnblO4Oc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        원본 영상 보기 (YouTube)
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- 상단: 쉽게 이해하기 -->
+<section class="px-4 py-14 bg-slate-50 dark:bg-slate-900/80">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-10">
+      <span class="bg-violet-600 text-white text-xs font-bold px-3 py-1 rounded-full">상단</span>
+      <h2 class="text-2xl font-bold">쉽게 이해하기</h2>
+      <span class="text-slate-400 dark:text-slate-500 text-sm hidden sm:inline">— 30초 안에 핵심 파악</span>
+    </div>
+
+    <!-- KPI 박스 -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 text-center border border-slate-100 dark:border-slate-700 shadow-sm">
+        <div class="text-4xl font-black text-violet-600 dark:text-violet-400 mb-1">3단계</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">초안 → 수정 → 모션</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 text-center border border-slate-100 dark:border-slate-700 shadow-sm">
+        <div class="text-4xl font-black text-cyan-600 dark:text-cyan-400 mb-1">3가지</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">차별화 인터랙션 효과</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 text-center border border-slate-100 dark:border-slate-700 shadow-sm">
+        <div class="text-4xl font-black text-emerald-600 dark:text-emerald-400 mb-1">무료</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">마스터 프롬프트 제공</div>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 text-center border border-slate-100 dark:border-slate-700 shadow-sm">
+        <div class="text-4xl font-black text-amber-600 dark:text-amber-400 mb-1">0원</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">폰트 깨짐 걱정</div>
+      </div>
+    </div>
+
+    <!-- PPT vs HTML 비교 -->
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-10 mb-8 shadow-sm border border-slate-100 dark:border-slate-700">
+      <h3 class="text-lg font-bold mb-6 text-center">📊 PPT vs HTML 슬라이드 한눈에 비교</h3>
+      <div class="grid md:grid-cols-2 gap-5 mb-6">
+        <div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" fill="#f97316"/><text x="12" y="16" text-anchor="middle" fill="white" font-size="8" font-weight="bold">PPT</text></svg>
+            </div>
+            <span class="font-bold text-slate-700 dark:text-slate-200">파워포인트 (기존 방식)</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5 shrink-0">✗</span>폰트 깨짐 위험 (다른 PC에서 열 때)</li>
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5 shrink-0">✗</span>정적인 화면, 인터랙션 불가</li>
+            <li class="flex items-start gap-2"><span class="text-red-500 mt-0.5 shrink-0">✗</span>세부 내용 보려면 슬라이드 전환 필요</li>
+            <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5 shrink-0">△</span>공공기관·일부 기업에서 필수</li>
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>오프라인 환경에서도 안정적</li>
+          </ul>
+        </div>
+        <div class="bg-violet-50 dark:bg-violet-950/30 rounded-2xl p-6 border border-violet-200 dark:border-violet-800/30">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-violet-100 dark:bg-violet-900/30 rounded-lg flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" fill="#7c3aed"/><text x="12" y="16" text-anchor="middle" fill="white" font-size="7" font-weight="bold">HTML</text></svg>
+            </div>
+            <span class="font-bold text-violet-700 dark:text-violet-300">HTML 슬라이드 (신방식)</span>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>어디서든 폰트 깨짐 없이 열림</li>
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>마우스 반응 애니메이션·인터랙션</li>
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>한 화면에서 세부내용 사이드 등장</li>
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>링크 하나로 누구나 열람 가능</li>
+            <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5 shrink-0">✓</span>모션 그래픽 삽입 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 적재적소 활용 안내 -->
+      <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/30 rounded-2xl p-4 flex gap-3 items-start">
+        <span class="text-xl shrink-0">💡</span>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <strong>적재적소 선택이 핵심:</strong> 정부·공공기관은 PDF/PPT만 받는 경우가 있고, 기업 문화에 따라 PPT가 필요할 수 있습니다. 아예 모르는 것보다 <em>활용법을 익혀 두고 상황에 맞게 고르는 능력</em>이 AI 시대에 중요합니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3단계 프로세스 SVG -->
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-10 mb-8 shadow-sm border border-slate-100 dark:border-slate-700">
+      <h3 class="text-lg font-bold mb-6 text-center">🚀 HTML 슬라이드 제작 3단계</h3>
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 860 160" class="w-full min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr1" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- STEP 1 -->
+          <rect x="10" y="20" width="230" height="120" rx="16" fill="#7c3aed"/>
+          <text x="125" y="52" text-anchor="middle" fill="white" font-size="22">⚙️</text>
+          <text x="125" y="76" text-anchor="middle" fill="white" font-size="13" font-weight="700">STEP 1. 세팅</text>
+          <text x="125" y="96" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="10">ChatGPT Work / Claude</text>
+          <text x="125" y="112" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9.5">폴더 연결 + 플러그인 활성화</text>
+          <circle cx="10" cy="20" r="12" fill="white"/>
+          <text x="10" y="25" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="900">1</text>
+
+          <!-- 화살표 -->
+          <line x1="242" y1="80" x2="295" y2="80" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr1)"/>
+          <text x="268" y="72" text-anchor="middle" fill="#94a3b8" font-size="9">초안</text>
+
+          <!-- STEP 2 -->
+          <rect x="298" y="20" width="260" height="120" rx="16" fill="#0891b2"/>
+          <text x="428" y="52" text-anchor="middle" fill="white" font-size="22">✏️</text>
+          <text x="428" y="76" text-anchor="middle" fill="white" font-size="13" font-weight="700">STEP 2. 수정 &amp; 효과</text>
+          <text x="428" y="96" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="10">내용 수정 + 편집 모드</text>
+          <text x="428" y="112" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9.5">채우기·연동·사이드 효과 적용</text>
+          <circle cx="298" cy="20" r="12" fill="white"/>
+          <text x="298" y="25" text-anchor="middle" fill="#0891b2" font-size="11" font-weight="900">2</text>
+
+          <!-- 화살표 -->
+          <line x1="560" y1="80" x2="610" y2="80" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr1)"/>
+          <text x="585" y="72" text-anchor="middle" fill="#94a3b8" font-size="9">추가</text>
+
+          <!-- STEP 3 -->
+          <rect x="613" y="20" width="235" height="120" rx="16" fill="#059669"/>
+          <text x="730" y="52" text-anchor="middle" fill="white" font-size="22">🎬</text>
+          <text x="730" y="76" text-anchor="middle" fill="white" font-size="13" font-weight="700">STEP 3. 모션 그래픽</text>
+          <text x="730" y="96" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="10">레퍼런스 영상 → AI 코드 생성</text>
+          <text x="730" y="112" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="9.5">슬라이드 삽입 → 완성!</text>
+          <circle cx="613" cy="20" r="12" fill="white"/>
+          <text x="613" y="25" text-anchor="middle" fill="#059669" font-size="11" font-weight="900">3</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 핵심 포인트 카드 그리드 -->
+    <h3 class="text-xl font-bold mb-5 text-center">🎯 핵심 포인트 6가지</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-violet-200 dark:hover:border-violet-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-violet-100 dark:bg-violet-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="4" width="32" height="32" rx="6" fill="#7c3aed"/><rect x="10" y="12" width="20" height="3" rx="1.5" fill="white" opacity="0.9"/><rect x="10" y="19" width="16" height="2.5" rx="1.25" fill="white" opacity="0.7"/><rect x="10" y="25" width="18" height="2.5" rx="1.25" fill="white" opacity="0.7"/><circle cx="29" cy="29" r="6" fill="#059669"/><text x="29" y="32.5" text-anchor="middle" fill="white" font-size="8" font-weight="bold">+</text></svg>
+          </div>
+          <span class="text-xs bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full font-medium">세팅</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">① 필수 세팅</p>
+        <h4 class="font-bold mb-2">폴더 연결 + 앱 설치</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">발표 자료와 디자인 레퍼런스 폴더를 ChatGPT Work 또는 Claude 데스크톱 앱에 연결해 AI가 직접 참고하게 한다.</p>
+      </div>
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-cyan-200 dark:hover:border-cyan-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-cyan-100 dark:bg-cyan-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="6" width="32" height="28" rx="5" fill="#0891b2"/><rect x="10" y="12" width="20" height="2.5" rx="1.25" fill="white" opacity="0.9"/><rect x="10" y="18" width="14" height="2" rx="1" fill="white" opacity="0.7"/><rect x="10" y="23" width="17" height="2" rx="1" fill="white" opacity="0.7"/><path d="M28 20L33 20" stroke="white" stroke-width="2" opacity="0.5"/><text x="28" y="30" fill="#fbbf24" font-size="11">✦</text></svg>
+          </div>
+          <span class="text-xs bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-full font-medium">초안 생성</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">② 마스터 프롬프트</p>
+        <h4 class="font-bold mb-2">주제·분량·폰트만 입력</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">제공된 마스터 프롬프트에 세 가지(주제, 슬라이드 수, 폰트 URL)만 채우면 HTML 슬라이드 초안이 자동 생성된다.</p>
+      </div>
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-emerald-200 dark:hover:border-emerald-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-emerald-100 dark:bg-emerald-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="6" width="32" height="28" rx="5" fill="#059669"/><text x="20" y="24" text-anchor="middle" fill="white" font-size="14">✎</text><rect x="8" y="29" width="12" height="2" rx="1" fill="#a7f3d0"/><rect x="22" y="29" width="10" height="2" rx="1" fill="#6ee7b7" opacity="0.6"/></svg>
+          </div>
+          <span class="text-xs bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-medium">편집</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">③ 편집 모드</p>
+        <h4 class="font-bold mb-2">클릭으로 직접 수정</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">편집 모드 요청 한 번으로 슬라이드 안의 텍스트를 클릭해 바로 수정 가능. 프롬프트 없이도 간편하게 편집된다.</p>
+      </div>
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-amber-200 dark:hover:border-amber-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-amber-100 dark:bg-amber-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="6" y="6" width="28" height="28" rx="5" fill="#d97706"/><rect x="10" y="24" width="4" height="8" rx="2" fill="#fef3c7"/><rect x="16" y="20" width="4" height="12" rx="2" fill="#fef3c7"/><rect x="22" y="15" width="4" height="17" rx="2" fill="#fef3c7"/><path d="M10 22 L18 18 L22 14 L28 10" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="10" r="2.5" fill="#fbbf24"/></svg>
+          </div>
+          <span class="text-xs bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-medium">인터랙션</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">④ 3가지 차별화 효과</p>
+        <h4 class="font-bold mb-2">채우기·연동·사이드 페이지</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">마우스 반응 채우기 효과, 연도·스펙 선택 연동 효과, 클릭 시 사이드 페이지 등장. 발표 슬라이드를 완전히 차별화한다.</p>
+      </div>
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-rose-200 dark:hover:border-rose-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-rose-100 dark:bg-rose-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><rect x="4" y="8" width="32" height="22" rx="4" fill="#be123c"/><polygon points="20,13 27,20 20,27 13,20" fill="none" stroke="white" stroke-width="2"/><polygon points="20,16 24,20 20,24 16,20" fill="white"/><rect x="14" y="30" width="12" height="3" rx="1.5" fill="#fca5a5"/></svg>
+          </div>
+          <span class="text-xs bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-full font-medium">모션</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">⑤ 모션 그래픽</p>
+        <h4 class="font-bold mb-2">레퍼런스 → 코드 자동 제작</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">레퍼런스 영상을 AI에게 보여주면 고퀄리티 동영상을 코드로 제작. 슬라이드 마지막 페이지에 삽입하거나 쇼츠용으로도 활용 가능.</p>
+      </div>
+
+      <div class="tool-card bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700">
+        <div class="flex items-start justify-between mb-4">
+          <div class="bg-indigo-100 dark:bg-indigo-900/40 p-3 rounded-xl">
+            <svg viewBox="0 0 40 40" class="w-8 h-8"><circle cx="20" cy="20" r="15" fill="#4338ca"/><path d="M14 20 L18 24 L26 16" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="15" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4,3"/></svg>
+          </div>
+          <span class="text-xs bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full font-medium">활용</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-1">⑥ 파일 또는 링크로 공유</p>
+        <h4 class="font-bold mb-2">적재적소 활용법</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">크롬에서 파일 직접 열기 또는 공유 링크로 누구나 열람 가능. 내부 기밀 자료는 파일로, 클라이언트 공유는 링크로 사용한다.</p>
+      </div>
+    </div>
+
+    <!-- 인터랙션 효과 시각화 -->
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-10 mb-8 shadow-sm border border-slate-100 dark:border-slate-700">
+      <h3 class="text-lg font-bold mb-6 text-center">✨ 3가지 차별화 인터랙션 효과 비교</h3>
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- 채우기 효과 -->
+        <div class="bg-amber-50 dark:bg-amber-950/20 rounded-2xl p-5 border border-amber-200 dark:border-amber-800/30">
+          <div class="flex justify-center mb-4">
+            <svg viewBox="0 0 120 90" class="w-28" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="110" height="80" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+              <rect x="15" y="55" width="14" height="20" rx="3" fill="#f59e0b" opacity="0.3"/>
+              <rect x="15" y="45" width="14" height="30" rx="3" fill="#f59e0b" opacity="0.5"/>
+              <rect x="15" y="35" width="14" height="40" rx="3" fill="#f59e0b"/>
+              <rect x="35" y="60" width="14" height="15" rx="3" fill="#d97706" opacity="0.3"/>
+              <rect x="35" y="45" width="14" height="30" rx="3" fill="#d97706" opacity="0.5"/>
+              <rect x="35" y="30" width="14" height="45" rx="3" fill="#d97706"/>
+              <rect x="55" y="65" width="14" height="10" rx="3" fill="#b45309" opacity="0.3"/>
+              <rect x="55" y="50" width="14" height="25" rx="3" fill="#b45309" opacity="0.5"/>
+              <rect x="55" y="38" width="14" height="37" rx="3" fill="#b45309"/>
+              <text x="60" y="20" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">마우스 올리면 채워짐</text>
+              <path d="M85 55 Q95 45 90 35" stroke="#ef4444" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+              <text x="90" y="62" fill="#ef4444" font-size="16">🖱</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-amber-800 dark:text-amber-300 text-center text-sm mb-2">① 채우기 효과</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 text-center">숫자·그래프가 마우스에 반응해 자동으로 채워짐. 기업 성과·재무 수치 강조에 최적</p>
+        </div>
+        <!-- 연동 효과 -->
+        <div class="bg-cyan-50 dark:bg-cyan-950/20 rounded-2xl p-5 border border-cyan-200 dark:border-cyan-800/30">
+          <div class="flex justify-center mb-4">
+            <svg viewBox="0 0 120 90" class="w-28" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="110" height="80" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+              <!-- 레버 -->
+              <rect x="90" y="15" width="8" height="60" rx="4" fill="#06b6d4" opacity="0.3"/>
+              <rect x="88" y="30" width="12" height="18" rx="6" fill="#06b6d4"/>
+              <text x="94" y="42" text-anchor="middle" fill="white" font-size="8">↕</text>
+              <!-- 선택된 항목 -->
+              <rect x="12" y="18" width="68" height="14" rx="4" fill="#06b6d4"/>
+              <text x="46" y="29" text-anchor="middle" fill="white" font-size="8" font-weight="bold">Performance</text>
+              <rect x="12" y="36" width="68" height="11" rx="4" fill="#0891b2" opacity="0.3"/>
+              <text x="46" y="45" text-anchor="middle" fill="#0e7490" font-size="8">Thrust</text>
+              <rect x="12" y="51" width="68" height="11" rx="4" fill="#0891b2" opacity="0.3"/>
+              <text x="46" y="60" text-anchor="middle" fill="#0e7490" font-size="8">Rocket</text>
+              <text x="46" y="78" text-anchor="middle" fill="#0e7490" font-size="7">선택 → 세부내용 연동 변경</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-cyan-800 dark:text-cyan-300 text-center text-sm mb-2">② 연동 효과</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 text-center">레버·버튼으로 연도/스펙 선택 시 관련 수치·이미지가 자동 변경. 고객 견적 상담에 최적</p>
+        </div>
+        <!-- 사이드 페이지 -->
+        <div class="bg-violet-50 dark:bg-violet-950/20 rounded-2xl p-5 border border-violet-200 dark:border-violet-800/30">
+          <div class="flex justify-center mb-4">
+            <svg viewBox="0 0 120 90" class="w-28" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="110" height="80" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+              <!-- 메인 슬라이드 -->
+              <rect x="10" y="12" width="100" height="45" rx="6" fill="#ede9fe"/>
+              <rect x="16" y="18" width="40" height="6" rx="3" fill="#7c3aed" opacity="0.6"/>
+              <rect x="16" y="28" width="30" height="4" rx="2" fill="#7c3aed" opacity="0.3"/>
+              <rect x="16" y="36" width="35" height="4" rx="2" fill="#7c3aed" opacity="0.3"/>
+              <!-- 사이드 패널 등장 -->
+              <rect x="40" y="30" width="65" height="50" rx="6" fill="#7c3aed" opacity="0.9"/>
+              <rect x="45" y="36" width="50" height="4" rx="2" fill="white" opacity="0.8"/>
+              <rect x="45" y="44" width="40" height="3" rx="1.5" fill="white" opacity="0.6"/>
+              <rect x="45" y="51" width="45" height="3" rx="1.5" fill="white" opacity="0.6"/>
+              <rect x="45" y="58" width="35" height="3" rx="1.5" fill="white" opacity="0.4"/>
+              <!-- 화살표 -->
+              <path d="M55 62 L55 68 L50 68" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <text x="60" y="78" text-anchor="middle" fill="#7c3aed" font-size="7">클릭 → 아래서 사이드바 등장</text>
+            </svg>
+          </div>
+          <h4 class="font-bold text-violet-800 dark:text-violet-300 text-center text-sm mb-2">③ 사이드 페이지</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 text-center">항목 클릭 시 세부내용이 화면 위에 오버레이. 슬라이드 전환 없이 전체 구조 유지하며 설명 가능</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 인용구 -->
+    <div class="grid md:grid-cols-2 gap-4 mb-8">
+      <blockquote class="bg-violet-50 dark:bg-violet-950/30 rounded-2xl p-5 border border-violet-100 dark:border-violet-800/30">
+        <p class="text-sm italic text-slate-700 dark:text-slate-300 leading-relaxed mb-2">"폰트 깨질 걱정 없이 어디서든 열리니까 발표는 기본이고 클라이언트 미팅과 고객 견적 상담 같은 다양한 상황에서 활용하기 편하죠."</p>
+        <span class="block text-xs text-slate-400 dark:text-slate-500">(폰트가 깨질 걱정 없이 어디서든 열리므로 발표뿐 아니라 클라이언트 미팅, 고객 견적 상담에서도 편리하게 활용할 수 있습니다)</span>
+      </blockquote>
+      <blockquote class="bg-cyan-50 dark:bg-cyan-950/30 rounded-2xl p-5 border border-cyan-100 dark:border-cyan-800/30">
+        <p class="text-sm italic text-slate-700 dark:text-slate-300 leading-relaxed mb-2">"100번 말하는 것보다 한 번 보는게 낫다는 속담처럼 좋은 모션 그래픽 영상을 AI에게 보여주고 이거 참고해서 만들어 줘라고 하는 거죠."</p>
+        <span class="block text-xs text-slate-400 dark:text-slate-500">(백문이불여일견 — 레퍼런스 영상을 AI에게 보여주고 참고해서 만들어 달라고 하는 방식)</span>
+      </blockquote>
+    </div>
+
+    <!-- AI 비교 -->
+    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 md:p-8 mb-8 shadow-sm border border-slate-100 dark:border-slate-700">
+      <h3 class="font-bold text-base mb-5 text-center">🤖 ChatGPT Work vs Claude — 무엇이 더 잘하나?</h3>
+      <div class="space-y-4 max-w-xl mx-auto">
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium text-slate-700 dark:text-slate-200">HTML 슬라이드 제작</span>
+            <span class="text-violet-600 dark:text-violet-400 font-bold">ChatGPT Work 우세</span>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <div class="text-xs text-slate-400 mb-1 text-right">ChatGPT</div>
+              <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-3">
+                <div class="bg-violet-500 h-3 rounded-full" style="width:82%"></div>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="text-xs text-slate-400 mb-1">Claude</div>
+              <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-3">
+                <div class="bg-cyan-400 h-3 rounded-full" style="width:68%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="font-medium text-slate-700 dark:text-slate-200">모션 그래픽 영상 제작</span>
+            <span class="text-cyan-600 dark:text-cyan-400 font-bold">Claude 우세</span>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <div class="text-xs text-slate-400 mb-1 text-right">ChatGPT</div>
+              <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-3">
+                <div class="bg-violet-400 h-3 rounded-full" style="width:65%"></div>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="text-xs text-slate-400 mb-1">Claude</div>
+              <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-3">
+                <div class="bg-cyan-500 h-3 rounded-full" style="width:85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 dark:text-slate-500 text-center mt-4">※ 발표 주제·사용 효과·모델 버전에 따라 결과가 다를 수 있습니다. Claude의 모션 그래픽을 ChatGPT HTML 슬라이드에 삽입하는 혼합 활용도 가능합니다.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- 하단: 자세히 알아보기 -->
+<section class="px-4 py-14 bg-white dark:bg-slate-950">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="flex items-center gap-3 mb-8">
+      <span class="bg-slate-600 dark:bg-slate-500 text-white text-xs font-bold px-3 py-1 rounded-full">하단</span>
+      <h2 class="text-2xl font-bold">자세히 알아보기</h2>
+      <span class="text-slate-400 dark:text-slate-500 text-sm hidden sm:inline">— 단계별 상세 가이드</span>
+    </div>
+
+    <!-- 세팅 가이드 -->
+    <div class="bg-slate-50 dark:bg-slate-800/70 rounded-3xl p-6 mb-8 border border-slate-200 dark:border-slate-700">
+      <h3 class="font-bold text-base mb-5">⚙️ STEP 1 — 필수 세팅 상세 가이드</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- ChatGPT Work 세팅 -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 rounded-full bg-violet-600 flex items-center justify-center">
+              <span class="text-white text-xs font-bold">G</span>
+            </div>
+            <span class="font-bold text-sm">ChatGPT Work 세팅</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-violet-700 dark:text-violet-300 text-xs font-bold">1</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">데스크톱 앱 설치</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">구글에 'ChatGPT 데스크톱 앱' 검색 후 설치 → 위 메뉴에서 Work 선택</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-violet-700 dark:text-violet-300 text-xs font-bold">2</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">모델 설정</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">최신 모델 <strong>o3 (또는 6.1 Sora)</strong> 선택, 추론 수준 <strong>High</strong>로 설정</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-violet-700 dark:text-violet-300 text-xs font-bold">3</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">폴더 연결</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">새 프로젝트 생성 → 폴더 추가 → 발표 자료 + 디자인 레퍼런스 폴더 선택</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-violet-700 dark:text-violet-300 text-xs font-bold">4</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">플러그인 활성화</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">플러그인 → <strong>Sites</strong> 선택 후 활성화 (슬라이드 자동 저장용)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Claude 세팅 -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 rounded-full bg-cyan-600 flex items-center justify-center">
+              <span class="text-white text-xs font-bold">C</span>
+            </div>
+            <span class="font-bold text-sm">Claude 세팅 (더 간단)</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-cyan-700 dark:text-cyan-300 text-xs font-bold">1</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">데스크톱 앱 설치</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">'Claude 데스크톱 앱' 검색 → 설치 후 실행</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-cyan-700 dark:text-cyan-300 text-xs font-bold">2</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">모델 설정</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">모델 <strong>opus 5.5</strong> 선택, 노력 수준 <strong>높음</strong>으로 설정</p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-6 h-6 rounded-full bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center shrink-0 mt-0.5">
+                <span class="text-cyan-700 dark:text-cyan-300 text-xs font-bold">3</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">폴더 연결</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">프로젝트/폴더 → 폴더 추가 → 앞서 만든 폴더 선택 → 완료!</p>
+              </div>
+            </div>
+            <div class="mt-3 bg-cyan-50 dark:bg-cyan-950/30 rounded-xl p-3 border border-cyan-100 dark:border-cyan-800/30">
+              <p class="text-xs text-cyan-700 dark:text-cyan-300">💡 ChatGPT Work에 비해 세팅이 훨씬 간단합니다. 별도 플

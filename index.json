@@ -1,7 +1,22 @@
 {
   "version": 1,
-  "updated_at": "2026-06-15T08:38:57",
+  "updated_at": "2026-12-27T22:05:08",
   "reports": [
+    {
+      "slug": "html-slides-ai-motion-graphics",
+      "category": "tech",
+      "video_id": "byShnblO4Oc",
+      "title": "요즘 일잘러들은 PPT, HTML+모션그래픽으로 만듭니다 (무료 프롬프트 제공)  | 챗지피티 워크, 클로드",
+      "channel": "에이커 AI",
+      "duration_string": "15분 12초",
+      "duration_seconds": 912,
+      "summary": "ChatGPT·Claude로 인터랙티브 HTML 슬라이드와 모션 그래픽 만드는 방법",
+      "video_url": "https://www.youtube.com/watch?v=byShnblO4Oc",
+      "report_url": "tech/youtube/html-slides-ai-motion-graphics.html",
+      "type": "youtube",
+      "thumbnail_url": "https://img.youtube.com/vi/byShnblO4Oc/maxresdefault.jpg",
+      "processed_date": "2026-12-27"
+    },
     {
       "slug": "caveman-claude-token-saving",
       "category": "tech",
