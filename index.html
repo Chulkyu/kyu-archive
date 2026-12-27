@@ -102,16 +102,79 @@
       <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
         Personal knowledge base curated by AI
       </p>
-      <details class="mt-5" id="kyu-register">
-        <summary class="cursor-pointer inline-flex items-center rounded-xl bg-violet-600 hover:bg-violet-700 px-5 py-3 text-white font-semibold">＋ 영상 등록</summary>
+      <details class="mt-5" id="kyu-register" open>
+        <summary class="cursor-pointer text-violet-600 dark:text-violet-300 font-bold">영상 추가</summary>
         <form class="mt-3 space-y-3" id="kyu-form">
           <label class="text-sm font-semibold" for="kyu-links">YouTube 링크 · 한 줄에 하나씩</label>
-          <textarea id="kyu-links" rows="4" required placeholder="https://youtu.be/…" class="block w-full rounded-xl border border-slate-300 bg-white dark:bg-slate-900 p-3 text-sm"></textarea>
-          <p class="text-sm" id="kyu-message" role="status">본인 GitHub 계정으로 새 창에서 Create를 누르면 등록됩니다.</p>
-          <button class="rounded-lg bg-violet-600 text-white px-4 py-2">등록 확인 ↗</button>
+          <textarea id="kyu-links" rows="3" required placeholder="https://youtu.be/…" class="block w-full rounded-xl border border-slate-300 bg-white dark:bg-slate-900 p-3 text-sm"></textarea>
+          <button id="kyu-send" class="rounded-lg bg-violet-600 text-white px-5 py-3 font-bold">＋ 영상 등록</button>
           <a class="text-sm ml-3 underline" target="_blank" rel="noopener noreferrer" href="https://github.com/Chulkyu/kyu-archive-inbox/issues?q=is%3Aissue">처리 내역 ↗</a>
+          <p class="text-sm" id="kyu-message" role="status">설치한 Mac에서 바로 등록합니다. 로컬 네트워크 접근 요청이 뜨면 허용해 주세요.</p>
         </form>
+        <details id="remote" class="mt-3">
+          <summary class="text-sm cursor-pointer">스마트폰 · 다른 PC에서 등록</summary>
+          <p class="text-sm mt-2">아래 전용 입력창을 사용하세요. <a class="underline" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Kyu+Inbox&amp;target_name=Chulkyu&amp;expires_in=30&amp;issues=write">전용 토큰 발급 ↗</a> 시 Only select repositories에서 kyu-archive-inbox 하나만 선택하고 Issues는 Read and write로 설정하세요.</p>
+          <iframe title="다른 기기에서 영상 등록" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" style="width:100%;height:325px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; connect-src https://api.github.com; form-action &#x27;none&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;style&gt;body{margin:10px 0;color:#64748b;font:14px system-ui}textarea,input,button{box-sizing:border-box;width:100%;padding:10px;border-radius:9px;border:1px solid #94a3b8;margin:5px 0;font:inherit}button{background:#6d28d9;color:white;cursor:pointer}button:disabled{opacity:.6}@media(prefers-color-scheme:dark){body{color:#cbd5e1}textarea,input{background:#111827;color:white}}&lt;/style&gt;
+&lt;label&gt;전용 토큰 · 이 탭에서만 사용&lt;input type=&quot;password&quot; id=&quot;key&quot; autocomplete=&quot;off&quot; placeholder=&quot;github_pat_…&quot;&gt;&lt;/label&gt;
+&lt;label&gt;YouTube 링크 · 한 줄에 하나씩&lt;textarea rows=&quot;3&quot; id=&quot;links&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;button id=&quot;send&quot;&gt;＋ 다른 기기에서 영상 등록&lt;/button&gt;
+&lt;div role=&quot;status&quot; id=&quot;status&quot;&gt;최대 40개 · 토큰은 GitHub API에만 전송합니다.&lt;/div&gt;
+&lt;script&gt;
+  function youtubeId(raw) {
+    const u = new URL(raw.includes(&#x27;://&#x27;) ? raw : &#x27;https://&#x27; + raw);
+    if (![&#x27;https:&#x27;, &#x27;http:&#x27;].includes(u.protocol) || u.username || u.password || u.port) return null;
+    const path = u.pathname.replace(/\/$/, &#x27;&#x27;);
+    let id;
+    if ([&#x27;youtu.be&#x27;,&#x27;www.youtu.be&#x27;].includes(u.hostname)) id = path.slice(1);
+    if ([&#x27;youtube.com&#x27;,&#x27;www.youtube.com&#x27;,&#x27;m.youtube.com&#x27;,&#x27;music.youtube.com&#x27;].includes(u.hostname)) {
+      if (path === &#x27;/watch&#x27; &amp;&amp; u.searchParams.getAll(&#x27;v&#x27;).length === 1) id = u.searchParams.get(&#x27;v&#x27;);
+      else id = path.match(/^\/(?:live|embed|shorts)\/([^/]+)$/)?.[1];
+    }
+    return id &amp;&amp; /^[\w-]{11}$/.test(id) ? id : null;
+  }
+
+const key=document.querySelector(&#x27;#key&#x27;),links=document.querySelector(&#x27;#links&#x27;),send=document.querySelector(&#x27;#send&#x27;),out=document.querySelector(&#x27;#status&#x27;);
+const base=&#x27;https://api.github.com/repos/Chulkyu/kyu-archive-inbox&#x27;;
+async function request(path,body){
+ const r=await fetch(base+path,{method:body?&#x27;POST&#x27;:&#x27;GET&#x27;,credentials:&#x27;omit&#x27;,redirect:&#x27;error&#x27;,cache:&#x27;no-store&#x27;,
+ headers:{Authorization:&#x27;Bearer &#x27;+key.value.trim(),&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},
+ body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});
+ if(!r.ok)throw Error(&#x27;GitHub &#x27;+r.status+&#x27; · 토큰 만료 및 저장소 권한을 확인하세요.&#x27;);
+ return r.json();
+}
+send.onclick=async()=&gt;{
+ if(send.disabled)return;
+ send.disabled=true; links.readOnly=key.readOnly=true;
+ try{
+  if(!key.value.trim().startsWith(&#x27;github_pat_&#x27;))throw Error(&#x27;전용 토큰을 입력하세요.&#x27;);
+  let ids;
+  try{ids=[...new Set(links.value.trim().split(/\s+/).map(youtubeId))]}catch{}
+  if(!ids||ids.includes(null)||ids.length&gt;40)throw Error(&#x27;YouTube 링크를 1~40개 입력하세요.&#x27;);
+  out.textContent=&#x27;접수 중…&#x27;;
+  if(!(await request(&#x27;&#x27;)).private)throw Error(&#x27;비공개 설정을 확인하세요.&#x27;);
+  const pending=new Set();
+  for(let n=1;n&lt;=100;n++){
+   const batch=await request(&#x27;/issues?state=open&amp;per_page=100&amp;page=&#x27;+n);
+   for(const item of batch)if(item.title.startsWith(&#x27;[Kyu]&#x27;))for(const s of (item.body||&#x27;&#x27;).split(/\s+/)){try{pending.add(youtubeId(s))}catch{}}
+   if(batch.length&lt;100)break;
+  }
+  ids=ids.filter(id=&gt;!pending.has(id));
+  if(!ids.length)throw Error(&#x27;이미 대기 중입니다.&#x27;);
+  const issue=await request(&#x27;/issues&#x27;,{title:&#x27;[Kyu] 영상 등록 &#x27;+ids.length+&#x27;건&#x27;,body:ids.map(id=&gt;&#x27;https://youtu.be/&#x27;+id).join(&#x27;\n&#x27;)});
+  out.textContent=&#x27;접수 완료 #&#x27;+issue.number+&#x27; · 게시된 영상은 Mac에서 제외합니다.&#x27;;
+  links.value=&#x27;&#x27;;
+ }catch(e){out.textContent=e.name===&#x27;Error&#x27;?e.message:&#x27;연결 오류 · 재등록 전 처리 내역을 확인하세요.&#x27;}
+ finally{send.disabled=false;links.readOnly=key.readOnly=false}
+};
+&lt;/script&gt;&lt;/html&gt;
+
+"></iframe>
+        </details>
       </details>
+
+
 
 
     </div>
@@ -574,7 +637,6 @@
   });
 
   // ── Boot ─────────────────────────────────────────────────────────
-  const inbox = 'https://github.com/Chulkyu/kyu-archive-inbox/issues/new';
   function youtubeId(raw) {
     const u = new URL(raw.includes('://') ? raw : 'https://' + raw);
     if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.port) return null;
@@ -587,43 +649,36 @@
     }
     return id && /^[\w-]{11}$/.test(id) ? id : null;
   }
-  document.getElementById('kyu-form').addEventListener('submit', event => {
+  const form=document.getElementById('kyu-form'), input=document.getElementById('kyu-links'),
+        msg=document.getElementById('kyu-message'), submit=document.getElementById('kyu-send');
+  form.addEventListener('submit',async event=>{
     event.preventDefault();
-    const msg = document.getElementById('kyu-message');
-    const input = document.getElementById('kyu-links');
-    const ids = new Set(), known = new Set(state.reports.map(r => r.video_id));
-    const links = input.value.trim().split(/\s+/);
-    for (const [n,raw] of links.entries()) {
-      let id;
-      try { id = youtubeId(raw); } catch {}
-      if (!id) {
-        msg.textContent = (n+1)+'번째 링크를 확인해 주세요.';
-        return;
-      }
-      if (!known.has(id)) ids.add(id);
-    }
-    if (!ids.size) {
-      msg.textContent = '모두 이미 등록된 영상입니다.';
-      return;
-    }
-    const batch = [...ids].slice(0,40);
-    const body = batch.map(id=>'https://youtu.be/'+id).join('\n');
-    const query = new URLSearchParams({title:'[Kyu] 영상 등록 '+batch.length+'건',body});
-    msg.textContent = batch.length+'건 · 중복 '+(links.length-ids.size)+'건 제외. GitHub에서 Create를 눌러 주세요.';
-    const a = document.createElement('a');
-    a.href = inbox+'?'+query;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = ' 새 창 다시 열기 ↗';
-    a.className = 'underline';
-    msg.append(a);
-    if (ids.size>40) {
-      input.value = [...ids].slice(40).map(id=>'https://youtu.be/'+id).join('\n');
-      msg.append(' 남은 링크는 첫 등록 후 이어서 제출하세요.');
-    }
-    a.click();
+    if(submit.disabled) return;
+    const raw=input.value.trim().split(/\s+/);
+    let ids;
+    try { ids=[...new Set(raw.map(youtubeId))]; } catch {}
+    if(!ids || ids.includes(null)){msg.textContent='YouTube 영상 링크를 확인해 주세요.';return}
+    const known=new Set(state.reports.map(r=>r.video_id));
+    ids=ids.filter(id=>!known.has(id));
+    if(!ids.length){msg.textContent='이미 등록된 영상입니다.';return}
+    submit.disabled=true;
+    input.readOnly=true;
+    msg.textContent='Mac에서 중복 확인 및 접수 중…';
+    const urls=ids.map(id=>'https://youtu.be/'+id);
+    try {
+      const res=await fetch('http://127.0.0.1:49371/enqueue',{method:'POST',
+        headers:{'Content-Type':'application/json','X-Kyu':'1'},credentials:'omit',redirect:'error',
+        referrer:'https://chulkyu.github.io/kyu-archive/',referrerPolicy:'unsafe-url',
+        body:JSON.stringify({links:urls.slice(0,40).join('\n')}),signal:AbortSignal.timeout(60000)});
+      if(!res.ok) throw Error('접수 결과를 확인하지 못했습니다. 처리 내역과 Mac의 GitHub 연결을 확인하세요.');
+      const result=await res.json();
+      input.value=urls.slice(40).join('\n');
+      msg.textContent=(result.count?'접수 완료 · '+result.count+'건 · #'+result.number:'모두 등록 또는 대기 중입니다.')+
+        (input.value?' 남은 링크는 한 번 더 눌러 주세요.':'');
+    }catch(e){
+      msg.textContent=e.name==='Error'?e.message:'Mac 연결을 확인하세요. 로컬 네트워크를 허용하거나 다른 기기 등록을 이용하세요. 재전송 전 처리 내역을 확인하세요.';
+    }finally{submit.disabled=false;input.readOnly=false}
   });
-
 
   let lastIndex, loading = false;
   function refreshIndex() {
